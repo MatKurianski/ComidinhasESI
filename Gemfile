@@ -1,14 +1,13 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '~> 3.2.0'
+ruby '~> 4.0.0'
 
-# Rails 8 ships Propshaft and import maps. Stylesheets already compile through
-# Sprockets, so this app stays on the last 7.2 release.
-gem 'rails', '~> 7.2.4'
+# Ruby 4 needs Rails 8. Sprockets stays; Propshaft is only the default for new apps.
+gem 'rails', '~> 8.1.4'
 gem 'puma', '~> 8.1'
 gem 'sass-rails', '~> 6.0'
-# Rails 7 no longer depends on Sprockets. Stylesheets and scripts still use it.
+# Rails no longer depends on Sprockets. Stylesheets and scripts still use it.
 gem 'sprockets-rails', '~> 3.5'
 gem 'turbolinks', '~> 5'
 gem 'jbuilder', '~> 2.7'
@@ -30,7 +29,7 @@ group :development, :test do
 end
 
 group :development do
-  # 4.3 requires Rails 8.
+  # 4.2.1 still loads on Rails 8.
   gem 'web-console', '~> 4.2.1'
   gem 'listen', '~> 3.5'
   gem 'dotenv-rails'

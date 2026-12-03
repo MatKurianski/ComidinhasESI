@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_03_175345) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_190000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -59,6 +59,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_175345) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "user_id"
+    t.index ["user_id"], name: "index_products_on_user_id"
   end
 
   create_table "ratings", force: :cascade do |t|
@@ -69,6 +70,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_175345) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["product_id"], name: "index_ratings_on_product_id"
+    t.index ["user_id", "product_id"], name: "index_ratings_on_user_id_and_product_id", unique: true
     t.index ["user_id"], name: "index_ratings_on_user_id"
   end
 
@@ -78,6 +80,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_175345) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["suggestion_id"], name: "index_suggestion_votes_on_suggestion_id"
+    t.index ["user_id", "suggestion_id"], name: "index_suggestion_votes_on_user_id_and_suggestion_id", unique: true
     t.index ["user_id"], name: "index_suggestion_votes_on_user_id"
   end
 
@@ -104,6 +107,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_175345) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "products", "users"
   add_foreign_key "ratings", "products"
   add_foreign_key "ratings", "users"
   add_foreign_key "suggestion_votes", "suggestions"

@@ -16,7 +16,7 @@
             .row.mt-0
                 .col-xg-1.col-lg-1.col-md-1.col-sm-1.col-1
                 .login.col-xg-10.col-lg-10.col-md-10.col-sm-10.col-10{:id => "login-user"}
-                    = f.text_field :user, id: "login-user-text", class: "login-text", onfocus: "addClassLoginUserHighlight()", onblur: "removeClassLoginUserHighlight()"
+                    = f.text_field :user, id: "login-user-text", class: "login-text", value: params[:user], onfocus: "addClassLoginUserHighlight()", onblur: "removeClassLoginUserHighlight()"
                     %svg.login-user-check{:id => "user-check", :width => "15", :height => "15", :viewBox =>"0 0 100 100", :fill => "none"}
                         <path id="check" d="M10 40 L35 65 L85 15" stroke-width="15"/>
                     %label.login-label{:id => "login-user-label", :for => "user"}Usuário
@@ -32,10 +32,15 @@
                         %svg{:width => "20", :height =>"20", :viewBox =>"0 0 189 146", :fill =>"none"}
                             <path id="eye" d="M8 75.0624C37.6975 -16.6874 151.302 -14.682 181 75.0624C143.76 162.801 45.2398 157.787 8 75.0624Z"/><circle id="eye-ball" cx="95" cy="73" r="23"/><path id="other-eye-cross" d="M47 10 L170 136"/><path id="eye-cross" d="M31 10 L154 136"/>
                     %label.login-label{:id => "login-password-label", :for => "password"}Senha
+            - if @error
+                .row
+                    .col-xg-1.col-lg-1.col-md-1.col-sm-1.col-1
+                    .col-xg-10.col-lg-10.col-md-10.col-sm-10.col-10
+                        %p.text-danger#senha-incorreta= @error
             .row.mt-5.mb-3
                 .col-xg-1.col-lg-1.col-md-1.col-sm-1.col-1
                 .col-xg-10.col-lg-10.col-md-10.col-sm-10.col-10
-                    %button.login-submit-btn{:id => "login-submit-btn", :type => "submit", :onclick => "checkSubmit(user)(password)(event)"}Logar
+                    %button.login-submit-btn{:id => "login-submit-btn", :type => "submit", :onclick => "checkSubmit(document.getElementById('login-user-text'))(document.getElementById('login-password-text'))(event)"}Logar
             .row
                 .col-xg-1.col-lg-1.col-md-1.col-sm-1.col-1
                 .col-xg-10.col-lg-10.col-md-10.col-sm-10.col-10.text-center

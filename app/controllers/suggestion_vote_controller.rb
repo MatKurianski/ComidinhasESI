@@ -3,16 +3,20 @@ class SuggestionVoteController < ApplicationController
   before_action :find_suggestion, only: [:create, :destroy]
 
   def create
-    suggestion_vote = SuggestionVote.new
-    suggestion_vote.user = current_user
-    suggestion_vote.suggestion = @suggestion
-    @suggestion.suggestion_votes << suggestion_vote unless @suggestion.suggestion_votes.exists?({user_id: current_user.id})
-    render :json => { :message => "created" }
+    suggestion_vote = @suggestion.suggestion_votes.build(user: current_user)
+    if suggestion_vote.save
+      render json: { message: "created" }
+    else
+      head :unprocessable_entity
+    end
+  rescue ActiveRecord::RecordNotUnique
+    head :unprocessable_entity
   end
 
   def destroy
-    @suggestion.suggestion_votes.find_by(user_id: current_user.id).destroy
-    render :json => { :message => "destroyed" }
+    vote = @suggestion.suggestion_votes.find_by(user_id: current_user.id)
+    vote.destroy if vote
+    render json: { message: "destroyed" }
   end
 
   private

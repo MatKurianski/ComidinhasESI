@@ -26,6 +26,8 @@ gem 'haml', '~> 7.2'
 group :development, :test do
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
   gem 'rspec-rails', '~> 8.1'
+  # database.yml uses sqlite for development and test. pg stays available for production.
+  gem 'sqlite3', '~> 2.1'
 end
 
 group :development do
@@ -39,5 +41,4 @@ group :test do
   gem 'capybara', '~> 3.40'
   gem 'selenium-webdriver', '~> 4.11'
   gem 'rails-controller-testing'
-  gem 'sqlite3', '~> 2.1'
 end

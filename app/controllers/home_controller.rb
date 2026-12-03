@@ -7,7 +7,7 @@ class HomeController < ApplicationController
 
     def search
         @categories = Category.all
-        @products = Product.where("name LIKE ?","%"+params[:prodname]+"%")     
+        @products = Product.where("LOWER(name) LIKE ?", "%#{params[:prodname].to_s.downcase}%")     
         render 'index'
     end
 

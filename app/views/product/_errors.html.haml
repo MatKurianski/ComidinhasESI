@@ -2,5 +2,5 @@
   = @product.errors.count
   erro(s) impedem que o produto seja salvo:
 %ul
-  - @product.errors.each do |attribute, error|
-    %li= error
+  - @product.errors.each do |error|
+    %li= error.message

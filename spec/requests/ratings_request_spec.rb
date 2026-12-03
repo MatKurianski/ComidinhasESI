@@ -74,7 +74,7 @@ RSpec.describe "Ratings", type: :request do
         end
 
         it "deveria renderizar uma mensagem javascript quando houver erros ao salvar" do
-            custom_errors = [[1,"Erro 1"],[2, "Erro 2"]]
+            custom_errors = [double(message: "Erro 1"), double(message: "Erro 2")]
             fake_rating = double('Rating', :rate_value= => "1", :commentary= => nil, :user= => nil, :product= => nil, :save => false, :errors => custom_errors)
             allow(Rating).to receive(:new) {fake_rating}
             allow(User).to receive(:find)

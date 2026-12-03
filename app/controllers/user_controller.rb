@@ -54,8 +54,8 @@ class UserController < ApplicationController
         if @user.update(money: params[:user][:money], card: params[:user][:card], vr: params[:user][:vr], pix: params[:user][:pix])
             redirect_to "/user/"
         else 
-            @user.errors.each do |attribute, errorMsg|
-                puts(errorMsg)
+            @user.errors.each do |error|
+                puts(error.message)
             end
             redirect_to '/user/payment_method'
         end  
@@ -67,8 +67,8 @@ class UserController < ApplicationController
         if @user.update(phone: params[:user][:phone])
             redirect_to "/user/"
         else 
-            @user.errors.each do |attribute, errorMsg|
-                puts(errorMsg)
+            @user.errors.each do |error|
+                puts(error.message)
             end
             redirect_to '/user/phone_number'
         end  

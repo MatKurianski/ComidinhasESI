@@ -6,6 +6,19 @@
 
 require 'cucumber/rails'
 require 'selenium-webdriver'
+require 'database_cleaner/active_record'
+
+# Capybara's :selenium driver targets Firefox. Selenium 4 drives Chrome itself
+# (the webdrivers gem is gone), so register that driver as headless Chrome.
+Capybara.register_driver :selenium do |app|
+  options = Selenium::WebDriver::Chrome::Options.new
+  options.add_argument('--headless=new')
+  options.add_argument('--no-sandbox')
+  options.add_argument('--disable-dev-shm-usage')
+  options.add_argument('--window-size=1400,1400')
+  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+end
+Capybara.javascript_driver = :selenium
 
 # frozen_string_literal: true
 

@@ -11,11 +11,10 @@
             %h3.subtitle Crie uma conta para continuar
     - if @user.errors.any?
         %p.text-warning
-            = @user.errors.count
-                erro(s) impedem que a conta seja criada:
-        %p
-            - @user.errors.each do |attribute, error|
-            %li.text-warning= error
+            = "#{@user.errors.count} erro(s) impedem que a conta seja criada:"
+        %ul
+            - @user.errors.each do |error|
+                %li.text-warning= error.message
     %div.row
         = form_for @user, url: {action: "create"}, html: { class: "col-sm"} do |f|
             %div.form-group

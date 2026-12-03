@@ -23,9 +23,9 @@ class RatingsController < ApplicationController
         else
             error_msg = ActionController::Base.helpers.pluralize(rating.errors.count, "erro")
             error_msg += " na sua avaliação:"
-            rating.errors.each do |attribute, error|
+            rating.errors.each do |error|
                 error_msg += "\\n"
-                error_msg += error
+                error_msg += error.message
             end
             puts ("valor rating params:")
             render js: "alert('"+error_msg+"');"

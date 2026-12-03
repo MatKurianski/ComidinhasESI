@@ -87,7 +87,7 @@ RSpec.describe "Ratings", type: :request do
         post product_ratings_path(product_id: product.id), params: { rate_value: 4, commentary: "Bom também" }
       }.not_to change(Rating, :count)
 
-      expect(response.body).to include("Você já avaliou este produto")
+      expect(response.body).to include("You have already rated this product")
     end
 
     it "permite que outro usuário avalie o mesmo produto" do
@@ -116,7 +116,7 @@ RSpec.describe "Ratings", type: :request do
       }.not_to change(Rating, :count)
 
       expect(response.body).to include("alert(")
-      expect(response.body).to include("A avaliação precisa ter um comentário!")
+      expect(response.body).to include("The rating needs a comment!")
     end
   end
 
@@ -127,7 +127,7 @@ RSpec.describe "Ratings", type: :request do
 
       get product_ratings_path(product_id: product.id)
 
-      expect(response.body).to include("Não há avaliações para este produto")
+      expect(response.body).to include("There are no ratings for this product")
     end
 
     it "mostra as avaliações gravadas" do

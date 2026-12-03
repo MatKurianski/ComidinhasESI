@@ -2,7 +2,7 @@
 # plus a local seller so `bin/rails db:seed` can be followed by a login.
 # Local login: vendedor / vendedor
 
-%w[Doce Salgado Massa Bebida].each do |name|
+%w[Sweet Savory Pasta Drink].each do |name|
   Category.find_or_create_by!(name: name)
 end
 

@@ -1,6 +1,6 @@
 %h2
   = @product.errors.count
-  erro(s) impedem que o produto seja salvo:
+  error(s) prevent this product from being saved:
 %ul
   - @product.errors.each do |error|
     %li= error.message

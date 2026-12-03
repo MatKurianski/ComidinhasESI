@@ -3,6 +3,6 @@
   .footer-border 
     -if @product.user.avatar and @product.user.avatar.attached?
       %img.seller-pic{:src =>url_for(@product.user.avatar)}
-    %p{class: "footer-text"} Vendido por
+    %p{class: "footer-text"} Sold by
     %a{class: "footer-link", href: "/user/#{@product.user.id}", id: 'vendedor'}
       = @product.user.username

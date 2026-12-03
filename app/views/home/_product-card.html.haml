@@ -1,9 +1,9 @@
 
 -if @products.empty?
-    %b.col-lg-3 sem resultados
+    %b.col-lg-3 No results
 -else 
     .row.mt-3
-        %b.col-lg-1 Populares
+        %b.col-lg-1 Popular
     -@products.each do |product|           
         .product-card
             %img.product-img{:src => url_for(product.photo)}

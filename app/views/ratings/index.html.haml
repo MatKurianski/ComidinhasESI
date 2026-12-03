@@ -1,11 +1,11 @@
 %script{:src => "https://kit.fontawesome.com/7912526426.js", :crossorigin => "anonymous"}
 %link{:href => "https://fonts.googleapis.com/css2?family=Roboto:wght@100;400;500;700;900&display=swap", :rel => "stylesheet"}/
 
-= render partial: '/navbar/header', :locals => {:page_name => "Avaliações"}
+= render partial: '/navbar/header', :locals => {:page_name => "Ratings"}
 .container.overflow-auto.pt-5.mt-5.pb-5
     -rating_count=0
     -if @ratings.empty?
-        %b.col-lg-3 Não há avaliações para este produto
+        %b.col-lg-3 There are no ratings for this product
     -else     
         -@ratings.each do |rating|
             -rating_count = rating_count+1     

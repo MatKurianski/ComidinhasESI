@@ -10,24 +10,24 @@
     %div.card
         %div.card-body
             %h3.card-title.text-center 
-                Métodos de pagamento
+                Payment methods
             %div.row
                 = form_for @user, url: {action: "update"}, :method => 'put', html: { class: "col-sm"} do |f|
                     %div.form-group
                         %div.form-row
                             %div.custom-control.custom-switch.list-group-item
                                 = f.check_box :money, id: "dinheiro"
-                                Dinheiro
+                                Cash
                     %div.form-group
                         %div.form-row
                             %div.custom-control.custom-switch.list-group-item
                                 = f.check_box :card, id: "card"
-                                Cartão
+                                Card
                     %div.form-group
                         %div.form-row
                             %div.custom-control.custom-switch.list-group-item
                                 = f.check_box :vr, id: "vr"
-                                Vale-refeição
+                                Meal voucher
                     %div.form-group
                         %div.form-row
                             %div.custom-control.custom-switch.list-group-item
@@ -35,12 +35,12 @@
                                 Pix
                     %div.form-group
                         %div.form-row
-                            %p Confirme sua senha &nbsp;
+                            %p Confirm your password &nbsp;
                         %div.input-icon
                             %i.fas.fa-lock
-                            = f.text_field :password, type: "password", id: "password", placeholder: "Senha", class: 'form-control'
+                            = f.text_field :password, type: "password", id: "password", placeholder: "Password", class: 'form-control'
                         - if @error
                             .my-3.text-center{:style => "color: red;"}
                                 = @error
                     
-                    = f.submit :Enviar, class: "btn btn-primary", id:'send'
+                    = f.submit "Submit", class: "btn btn-primary", id:'send'

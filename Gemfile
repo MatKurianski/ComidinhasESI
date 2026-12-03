@@ -38,8 +38,6 @@ end
 group :test do
   gem 'capybara', '~> 3.40'
   gem 'selenium-webdriver', '~> 4.11'
-  gem 'cucumber-rails', '~> 4.1', require: false
-  gem 'database_cleaner-active_record', '~> 2.2'
   gem 'rails-controller-testing'
   gem 'sqlite3', '~> 2.1'
 end

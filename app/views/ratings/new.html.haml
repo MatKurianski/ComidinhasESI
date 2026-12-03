@@ -2,7 +2,7 @@
 %link{:rel => "preconnect", :href => "https://fonts.gstatic.com"}
 %link{:href => "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap", :rel => "stylesheet"}    
 
-= render partial: '/navbar/header', :locals => {:page_name => "Avaliando Produto"}
+= render partial: '/navbar/header', :locals => {:page_name => "Rate this product"}
 
 .new-rating-wrapper
     = form_with url: {action: "create"} do |f|
@@ -89,7 +89,7 @@
             .row.mt-4
                 .col-xg-1.col-lg-1.col-md-1.col-sm-1.col-1
                 .col-xg-10.col-lg-10.col-md-10.col-sm-10.col-10                
-                    %button{:type => "submit", :id => "submit-rating-btn", :class => "submit-rating"} Avaliar
+                    %button{:type => "submit", :id => "submit-rating-btn", :class => "submit-rating"} Rate
                 .col-xg-1.col-lg-1.col-md-1.col-sm-1.col-1
 
             = render partial: '/product/footer'

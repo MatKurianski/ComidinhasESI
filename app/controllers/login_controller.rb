@@ -17,7 +17,7 @@ class LoginController < ApplicationController
             session[:user_id] = @user.id
             redirect_to root_path
         else
-            @error = "Senha incorreta"
+            @error = "Incorrect password"
             render :index, status: :unprocessable_entity
         end
     end

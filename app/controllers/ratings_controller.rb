@@ -30,15 +30,15 @@ class RatingsController < ApplicationController
             render js: "alert('#{rating_error_alert(rating)}');"
         end
     rescue ActiveRecord::RecordNotUnique
-        rating.errors.add(:user_id, "Você já avaliou este produto")
+        rating.errors.add(:user_id, "You have already rated this product")
         render js: "alert('#{rating_error_alert(rating)}');"
     end
 
     private
 
     def rating_error_alert(rating)
-        error_msg = ActionController::Base.helpers.pluralize(rating.errors.count, "erro")
-        error_msg += " na sua avaliação:"
+        error_msg = ActionController::Base.helpers.pluralize(rating.errors.count, "error")
+        error_msg += " in your rating:"
         rating.errors.each do |error|
             error_msg += "\\n"
             error_msg += error.message

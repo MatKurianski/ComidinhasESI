@@ -10,26 +10,26 @@
     %div.card
         %div.card-body
             %h3.card-title.text-center 
-                Número de celular
+                Phone number
             %p.text-center
-                Caro queira removê-lo deixe o campo abaixo em branco e clique em "Alterar"
+                To remove it, leave the field below blank and click "Change"
             %p.text-center
-                %span.font-weight-bold Importante! O formato é: DDD + numero
-                %p.text-center Exemplo: 119123456789
+                %span.font-weight-bold Important! The format is: area code + number
+                %p.text-center Example: 119123456789
             %div.row
                 = form_for @user, url: {action: "updatephone"}, :method => 'put', html: { class: "col-sm"} do |f|                   
                     %div.form-group
                         %div.form-row
                             %div.custom-control.custom-switch.list-group-item.d-flex                               
-                                = f.text_field :phone, id: "phone", value: (@user.phone), class: 'form-control', placeholder: "Insira seu celular aqui"                                                  
+                                = f.text_field :phone, id: "phone", value: (@user.phone), class: 'form-control', placeholder: "Enter your phone number"                                                  
                     %div.form-group
                         %div.form-row
-                            %p Confirme sua senha &nbsp;
+                            %p Confirm your password &nbsp;
                         %div.input-icon
                             %i.fas.fa-lock
-                            = f.text_field :password, type: "password", id: "password", placeholder: "Senha", class: 'form-control'
+                            = f.text_field :password, type: "password", id: "password", placeholder: "Password", class: 'form-control'
                         - if @error
                             .my-3.text-center{:style => "color: red;"}
                                 = @error
                     
-                    = f.submit  (@user.phone.present? ? :Alterar : :Cadastrar ), class: "btn btn-primary", id:'send'
+                    = f.submit  (@user.phone.present? ? "Change" : "Add" ), class: "btn btn-primary", id:'send'

@@ -1,15 +1,15 @@
 class User < ApplicationRecord
   has_secure_password
   
-  validates :email, presence: { message: "É obrigatório informar o email" },
-            format: {with: URI::MailTo::EMAIL_REGEXP, message: "O email informado é inválido"},
-            uniqueness: { message: "O email informado já existe"}
+  validates :email, presence: { message: "Email is required" },
+            format: {with: URI::MailTo::EMAIL_REGEXP, message: "The email address is invalid"},
+            uniqueness: { message: "That email is already in use"}
 
-  validates :username, presence: { message: "É obrigatório informar o username" }, 
-          uniqueness: { message: "O username informado já existe"}
+  validates :username, presence: { message: "Username is required" }, 
+          uniqueness: { message: "That username is already taken"}
 
-  validates :password, presence: { message: "É obrigatório informar a senha" },
-            confirmation: { message: "Senha não corresponde" }, :on => :create
+  validates :password, presence: { message: "Password is required" },
+            confirmation: { message: "Password confirmation does not match" }, :on => :create
 
   has_one_attached :avatar
 

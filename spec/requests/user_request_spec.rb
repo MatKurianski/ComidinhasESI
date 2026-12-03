@@ -7,7 +7,7 @@ RSpec.describe "Users", type: :request do
 
     get '/user/1'
     expect(response).to be_successful
-    expect(response.body).to include('<p>VR</p>')
-    expect(response.body).to include('<p>Cartão</p>')
+    expect(response.body).to include('<p>Meal voucher</p>')
+    expect(response.body).to include('<p>Card</p>')
   end
 end

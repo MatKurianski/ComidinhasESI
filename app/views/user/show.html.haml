@@ -24,17 +24,17 @@
                     - else
                         %p #{"%0.1f" % [@ratings]}
             %div.row.text-center
-                %div.col Produtos 
-                %div.col Corações
+                %div.col Products
+                %div.col Hearts
             %br
             %br
 
-    %h5.mb-4 Métodos de Pagamento
+    %h5.mb-4 Payment methods
     .row.mx-2.justify-content-center
         - if @user.card
             .col-3.text-center
                 %i.fas.fa-credit-card
-                %p Cartão
+                %p Card
         - if @user.pix
             .col-3.text-center
                 %i.fas.fa-qrcode
@@ -42,21 +42,21 @@
         - if @user.money
             .col-3.text-center
                 %i.fas.fa-money-bill-alt
-                %p Dinheiro
+                %p Cash
         - if @user.vr
             .col-3.text-center
                 %i.fas.fa-utensils
-                %p VR
-    %h5.my-4 Fale com o vendedor
+                %p Meal voucher
+    %h5.my-4 Contact the seller
     .row.mx-2.justify-content-center
         - if @user.phone.present?
-            %button.btn.btn-secondary.btn-call.w-100.p-2{:type => "button", :onclick => "location.href='https://api.whatsapp.com/send?phone=+55#{@user.phone}&text=Gostaria%20de%20comprar%20seu%20produto';"} 
+            %button.btn.btn-secondary.btn-call.w-100.p-2{:type => "button", :onclick => "location.href='https://api.whatsapp.com/send?phone=+55#{@user.phone}&text=I%20would%20like%20to%20buy%20your%20product';"} 
                 %i.fa.fa-whatsapp
-                Enviar Mensagem
+                Send message
         - else
             %p.text-center
-                O vendedor não cadastrou um número de celular
-    %h5.mt-4 Produtos 
+                The seller has not added a phone number
+    %h5.mt-4 Products 
     = render partial: 'product-card'
     
 %br

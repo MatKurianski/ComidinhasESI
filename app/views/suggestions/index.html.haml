@@ -1,12 +1,12 @@
 .wrapper
   - if @suggestion.errors.count > 0
     %ul.alert.alert-danger.p-4
-      %b Não foi possível adicionar uma sugestão:
+      %b Could not add a suggestion:
       - @suggestion.errors.each do |error|
         %li= error.message
   = form_for @suggestion, url: {action: "create"} do |f|
     .suggestions-input-container
-      =f.text_field :name, id: "suggestion", placeholder: "Insira uma sugestão de produto!", class: 'suggestion-input'
+      =f.text_field :name, id: "suggestion", placeholder: "Enter a product suggestion!", class: 'suggestion-input'
       %button.suggestion-button{type:"submit", id:"add_suggestion"}
         <svg width="25" height="25" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="25" cy="25" r="23" stroke="#0F6900" stroke-width="4" id="plus-circle"/>

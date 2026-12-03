@@ -1,5 +1,5 @@
 class UserController < ApplicationController
-    before_action :authorized, only: [:index, :payment_method, :phone_number] # verifica se o cara tá logado
+    before_action :authorized, only: [:index, :payment_method, :phone_number] # checks that the user is logged in
     before_action :authenticate, only: [:update, :updatephone]
    
 
@@ -30,7 +30,7 @@ class UserController < ApplicationController
     def authenticate
         user = current_user
         if !user.authenticate(params[:user][:password])
-            @error = "Senha incorreta"
+            @error = "Incorrect password"
             render request.path
         end
     end    

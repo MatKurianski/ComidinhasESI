@@ -2,20 +2,20 @@
 %link{:rel => "preconnect", :href => "https://fonts.gstatic.com"}
 %link{:href => "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap", :rel => "stylesheet"}
 
-= render partial: '/navbar/header', :locals => {:page_name => "Editar produto"}
+= render partial: '/navbar/header', :locals => {:page_name => "Edit product"}
 
 .wrapper
   - if @product.errors.any?
     = render partial: 'errors'
 
   = form_for @product, url: {action: "update"}, html: {:class => 'form-product'} do |f|
-    %label{:for => "Nome do Produto", class: 'label-product'} Nome do Produto
+    %label{:for => "Nome do Produto", class: 'label-product'} Product name
     = f.text_field :name, id: "Nome do Produto", class: 'form-group'
-    %label{:for => "Preço", class: 'mt-4 label-product'} Preço
+    %label{:for => "Preço", class: 'mt-4 label-product'} Price
     %span{class: "currency-container"}
       R$
       = f.number_field :price, id: "Preço", min: 0.5, max: 10000, step: 0.01, class: 'form-group currency-input'
-    %label{:for => "categories", class: 'mt-4 label-product'} Categorias
+    %label{:for => "categories", class: 'mt-4 label-product'} Categories
     .row.justify-content-around
       - if @categories.length > 0
         - @categories.each do |category|
@@ -27,18 +27,18 @@
             = category.name
       - else
         %p{class: 'mt-3 no-category-warning'}
-          Não há categorias cadastradas! :( Contate um administrador para entender o problema
+          No categories have been added. Contact an administrator about this.
 
-    %label{class: 'mt-4 mb-4 label-product'} Envie uma foto do produto!
+    %label{class: 'mt-4 mb-4 label-product'} Upload a product photo!
     = f.file_field :photo, id: "Foto", class: 'hidden_input_file', accept:'image/*'
     %label{:for => "Foto", class: "m-auto btn btn-comidinhas", id: "label_input_file"} 
       "
       = @product.photo.filename 
-      " selecionado.
+      " selected.
 
-    %label{:for => "Descrição", class: 'mt-4 label-product'} Descrição
+    %label{:for => "Descrição", class: 'mt-4 label-product'} Description
     = f.text_area :description, id: "Descrição", size: "60x10", class: 'form-group pl-2 pr-2 pt-1 textarea-product', resize: 'none'
-    = f.submit("Salvar Produto", class:'btn btn-comidinhas', id:"salvar")
+    = f.submit("Save product", class:'btn btn-comidinhas', id:"salvar")
 
   :javascript
     const actualBtn = document.getElementById('Foto');
@@ -46,6 +46,6 @@
     const fileChosen = document.getElementById('label_input_file');
 
     actualBtn.addEventListener('change', function(){
-      fileChosen.textContent = `"${this.files[0].name}" selecionado.`
+      fileChosen.textContent = `"${this.files[0].name}" selected.`
     })
 

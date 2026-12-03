@@ -7,11 +7,11 @@
 .container
     %div.row
         %div.col-sm
-            %h1.title Cadastre-se!
-            %h3.subtitle Crie uma conta para continuar
+            %h1.title Sign up!
+            %h3.subtitle Create an account to continue
     - if @user.errors.any?
         %p.text-warning
-            = "#{@user.errors.count} erro(s) impedem que a conta seja criada:"
+            = "#{@user.errors.count} error(s) prevent the account from being created:"
         %ul
             - @user.errors.each do |error|
                 %li.text-warning= error.message
@@ -19,10 +19,10 @@
         = form_for @user, url: {action: "create"}, html: { class: "col-sm"} do |f|
             %div.form-group
                 %div.form-row
-                    %label{:class => "label-cadastro"} Foto
+                    %label{:class => "label-cadastro"} Photo
                 %div.form-row
                     = f.file_field :avatar, id: "avatar", class: 'hidden_input_file', accept:'image/*'
-                    %label{:for => "avatar", class: "m-auto btn btn-comidinhas", id: "label_input_file"} Adicione uma foto
+                    %label{:for => "avatar", class: "m-auto btn btn-comidinhas", id: "label_input_file"} Add a photo
             %div.form-group
                 %div.form-row
                     %label{:for => "email", :class => "label-cadastro"} Email
@@ -39,32 +39,32 @@
                     %i.fas.fa-check
             %div.form-group
                 %div.form-row
-                    %label{:for => "phone", :class => "label-cadastro"} Celular (Opcional)
+                    %label{:for => "phone", :class => "label-cadastro"} Phone (optional)
                 %div.input-icon
                     %i.fa.fa-whatsapp
                     = f.text_field :phone, id: "phone", placeholder: "(11) 94002-8922", class: 'form-control'
                     %i.fas.fa-check        
             %div.form-group
                 %div.form-row
-                    %label{:for => "password", :class => "label-cadastro"} Senha
+                    %label{:for => "password", :class => "label-cadastro"} Password
                 %div.input-icon
                     %i.fas.fa-lock
-                    = f.text_field :password, type: "password", id: "password", placeholder: "Senha", class: 'form-control'
+                    = f.text_field :password, type: "password", id: "password", placeholder: "Password", class: 'form-control'
                     %i.far.fa-eye
             %div.form-group
                 %div.form-row
-                    %label{:for => "password_confirmation", :class => "label-cadastro"} Confirme a senha
+                    %label{:for => "password_confirmation", :class => "label-cadastro"} Confirm password
                 %div.input-icon
                     %i.fas.fa-lock
-                    = f.text_field :password_confirmation, type: "password", id: "password_confirmation", placeholder: "Senha", class: 'form-control'
+                    = f.text_field :password_confirmation, type: "password", id: "password_confirmation", placeholder: "Password", class: 'form-control'
                     %i.fas.fa-check
             %div.form-group.row.form-check
                 %input.form-input-check{:type => "checkbox", :id => "termos"}
-                %label{:for => "Termos"} Concordo com todos os <b>Termos e Condições</b>
-            = f.submit("Cadastrar", id: "create", class: "btn btn-primary")
+                %label{:for => "Termos"} I agree to the <b>Terms and Conditions</b>
+            = f.submit("Sign up", id: "create", class: "btn btn-primary")
     %div.row
         .col-sm
             %br
             %p
-                Já tem uma conta? &nbsp;
+                Already have an account? &nbsp;
                 %a{class: "login-link", href: "../login/index"}>Login

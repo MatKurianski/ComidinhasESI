@@ -2,9 +2,11 @@ class ApplicationController < ActionController::Base
     helper_method :logged_in?, :current_user
 
     def current_user
-      if session[:user_id]
-        @user = User.find(session[:user_id])
-      end
+      return unless session[:user_id]
+
+      @user = User.find_by(id: session[:user_id])
+      session[:user_id] = nil if @user.nil?
+      @user
     end
   
     def logged_in?
@@ -16,7 +18,8 @@ class ApplicationController < ActionController::Base
     end
 
     def require_permission
-      if current_user != User.find(session[:user_id])
+      product = Product.find_by(id: params[:id])
+      if product.nil? || current_user.nil? || current_user != product.user
         redirect_to root_path
       end
     end

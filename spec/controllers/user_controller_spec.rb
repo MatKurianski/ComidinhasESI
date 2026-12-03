@@ -75,10 +75,12 @@ RSpec.describe UserController, type: :controller do
             rating1.product = product1
             rating1.save
 
+            other = User.create!(username: "Outro comprador", email: "outro@example.com", password: "Rei123")
+
             rating2 = Rating.new
             rating2.rate_value = "2"
             rating2.commentary = "nao bom"
-            rating2.user = user
+            rating2.user = other
             rating2.product = product1
             rating2.save
 

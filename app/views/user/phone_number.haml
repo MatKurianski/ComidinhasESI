@@ -32,4 +32,4 @@
                             .my-3.text-center{:style => "color: red;"}
                                 = @error
                     
-                    = f.submit  (@user.phone != ''  ? :Alterar : :Cadastrar ), class: "btn btn-primary", id:'send'
+                    = f.submit  (@user.phone.present? ? :Alterar : :Cadastrar ), class: "btn btn-primary", id:'send'

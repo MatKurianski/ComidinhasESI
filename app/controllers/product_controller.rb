@@ -1,5 +1,6 @@
 class ProductController < ApplicationController
-  before_action :require_permission, only: :destroy
+  before_action :authorized, only: [:new, :create]
+  before_action :require_permission, only: [:edit, :update, :destroy]
 
   def initialize_categories
     @categories = Category.all
@@ -34,7 +35,7 @@ class ProductController < ApplicationController
       @product.categories << Category.find(product_params['categories'])
     end
 
-    @product.user = User.find(session[:user_id])
+    @product.user = current_user
 
     if @product.save
       redirect_to root_path
@@ -66,11 +67,10 @@ class ProductController < ApplicationController
       price: params[:product][:price], 
       description: params[:product][:description])
       redirect_to "/user/"
-    else 
-      @product.errors.each do |error|
-          puts(error.message)
-      end
-    end  
+    else
+      @categories = Category.all
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
@@ -80,7 +80,7 @@ class ProductController < ApplicationController
 
   private
     def product_params
-      params.require(:product).permit(:name, :price, :description, :photo, :user, categories: [])
+      params.require(:product).permit(:name, :price, :description, :photo, categories: [])
     end
     
     def avg_ratings

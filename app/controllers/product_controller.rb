@@ -67,8 +67,8 @@ class ProductController < ApplicationController
       description: params[:product][:description])
       redirect_to "/user/"
     else 
-      @product.errors.each do |attribute, errorMsg|
-          puts(errorMsg)
+      @product.errors.each do |error|
+          puts(error.message)
       end
     end  
   end

@@ -2,8 +2,8 @@
   - if @suggestion.errors.count > 0
     %ul.alert.alert-danger.p-4
       %b Não foi possível adicionar uma sugestão:
-      - @suggestion.errors.each do |attribute, error|
-        %li= error
+      - @suggestion.errors.each do |error|
+        %li= error.message
   = form_for @suggestion, url: {action: "create"} do |f|
     .suggestions-input-container
       =f.text_field :name, id: "suggestion", placeholder: "Insira uma sugestão de produto!", class: 'suggestion-input'
@@ -41,4 +41,4 @@
 
 = render partial: 'navbar/navbar'
 
-= javascript_pack_tag 'suggestions'
+= javascript_include_tag 'suggestions'
